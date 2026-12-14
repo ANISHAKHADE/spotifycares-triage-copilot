@@ -1,0 +1,13 @@
+{
+  "brand": "SpotifyCares",
+  "intents": [
+    "playback_bug",
+    "account_access",
+    "billing_subscription",
+    "library_playlist",
+    "device_platform",
+    "ads_complaint",
+    "catalog_availability",
+    "other_feedback"
+  ]
+}

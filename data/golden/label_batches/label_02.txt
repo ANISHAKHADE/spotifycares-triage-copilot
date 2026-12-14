@@ -1,0 +1,80 @@
+You are labelling customer tweets sent to Spotify's support account. For EACH numbered tweet return one JSON object.
+
+intent - exactly one of:
+- playback_bug: Won't play, buffering, skipping, crash/freeze during playback, no audio.
+- account_access: Login, password, CSRF, hacked account, unexpected logout, email hijack.
+- billing_subscription: Premium charges, refunds, family/student plans, trial, paid but still free.
+- library_playlist: Missing playlists, liked songs gone, library wiped, follow/save issues.
+- device_platform: Connect, Bluetooth/car, Alexa/Roku/TV, desktop vs phone sync, casting.
+- ads_complaint: Ad frequency, volume, unskippable ads, free-tier ad experience.
+- catalog_availability: Song/album/podcast missing, region lock, greyed-out tracks, wrong version.
+- other_feedback: Feature requests, how-to, praise, Wrapped, policy, residual.
+
+Rules: (1) label the customer's MAIN problem. (2) Premium bought/paid but features or ads still wrong -> billing_subscription; ads or skip limits with no purchase mentioned -> ads_complaint. (3) Hacked/hijacked account, even if playlists vanished -> account_access. (4) Connect/car/speaker/TV/console problems -> device_platform even if audio cuts out. (5) Praise, thanks, feature requests, how-to, Wrapped, chatter -> other_feedback.
+escalate - true ONLY if a human must handle it instead of an automated reply: account takeover or unauthorized access; unauthorized/duplicate charges, fraud or scams; legal, privacy or data-breach threats; self-harm or safety. Otherwise false.
+ambiguous - true if the tweet cannot be classified without the earlier thread (e.g. a bare follow-up such as "I'm on iOS 11").
+
+Judge ONLY the tweet text. Output ONLY a JSON array, no commentary, one object per tweet:
+[{"id": 1, "intent": "playback_bug", "escalate": false, "ambiguous": false}]
+
+TWEETS:
+61. @user just got an email from you that my email address was changed with you. I didn't change it + now I can't log in. Please advise
+62. @user That function isn't working either? Why did you remove the option to add a playlist to another playlist?
+63. @user As ridiculous as this may sound I'm hoping that will eventually be lifted/be higher, lol. I'm always finding new music.
+64. @user Wanted to listen to Tom Petty's Long After Dark, which I've done a few times on Spotify (Canada). it's disappeared.. grrrr..
+65. @user hey is tax included to the $14.99 for the family plan?
+66. Why’s my music pausing every 5 seconds 😤😤 @user
+67. @user I did "Forgot Password" but it said Spotify doesn't know my email
+68. @user really... I'm really trying... Anyone else getting this after today's update? #groovemusic #spotify @user [link]
+69. @user So I just got my account stolen. What are the odds that you guys get back to me before my payment info is stolen too?
+70. @user @user someone has hacked into my account and I can’t access anything!! Please get in contact with me so this can be fixed
+71. @user Am I able to retrieve or look back at the playlist for Feel Good Friday as I didn't realise it updates every week. Be good to see what was played a few weeks ago. Cheers.
+72. @user hey Spotify! I created a new student account and it’s using my password as my actual username. Is there a way to fix this?
+73. @user Hello! I am premium member and using it on iOS. Whenever i open the app, it gives error on mainpage. Can you help me about it?
+74. @user it just happen today right now i can't take screenshots because i don't have a camera 📷. i only have Xbox one Kinect
+75. @user I have not been able to connect a person to our family plan... I got the email from you, the link connnect us to the free plan
+76. @user I'm in an endless loop of not being able to log in and being sent between Facebook and the Spotify login page. Please help me!
+77. @user Thank you but it's been almost a year half now 😭😭😭 at least get Formation pleaseee 🙏🏼🙏🏼
+78. @user Sorry - why would I want to revoke access? I want to use Spotify on my sonos..:
+79. @user Hi guys. I've got a Spotify issue that I REALLY need a hand with. What's the best way to get in touch please? Thanks
+80. @user I've been waiting for the playlist to be "more in tune" since weeks but nothing is changing...
+81. Really getting pissed off that my @user app keeps stopping every time an ad comes on the screen. Happens every time. @user
+82. @user Thank you thank you thank you! For getting this fixed in the latest release. Not being able to share songs from Spotify was painful!
+83. @user . I REALLY need help right now. I recently signed up for premium. And it was working just fine. Then later today it logged me out and my log in info wasn't working...(there's more but I can't fit it all in one tweet)
+84. Hey @user, what the hell is going on with your Family account? I have been paying $17.99 per month but my wife can't logon. She has accepted the invitation but is still prompted to upgrade. And also, why don't you have a support forum? Worst service ever.
+85. @user thanks. The forums have lots of people having the same issue for specific artists but no correlation.
+86. @user Can I play music using Spotify in my company event? It's not a commercial event, just a company luncheon for the staff.
+87. @user I'm seeing this error message on Window 7 Spotify desktop application -- it works fine on iOS app [link]
+88. @user my next step is to issue a stop payment on both my own Spotify and the one I gifted [link]
+89. @user Help! I can’t login with my username and password. There’s a workaround where i use my Facebook account, but i’d like to recover my password. Unfortunately the e-mail address is not active. Can you help me?,
+90. @user was just wondering if you knew local files from desktop (even if downloaded) no longer work on iPhone (latest iOS 11 update), the songs work fine on desktop but will not even appear on mobile 😢😫
+91. Hey @user, is it possible to know for how long a user has been using Spotify? TIA
+92. @user son can't accept link for family subscription. Gets a 503 gateway error on website. Help please?
+93. @user @user when are you finally going to release the new #spotify app for our #LG smart tv?
+94. @user No. It only crashes if I am using premium.
+95. @user @user my playlists were all deleted and now someone named kamil is listening on my account. Any ideas? [link]
+96. @user is the system down, cannot login on any system
+97. Hey @user I submitted a subscription for your 3 months for $9.99 and the form said it didn't go through, but my bank says otherwise! I open spotify and still HAVE NO PREMIUM! What gives?!?
+98. @user Problem solved by logging off on my devices
+99. @user another web browser works, that is something I suppose
+100. @user I have a problem to add to family plan, can you help me?
+101. @user Is there a way to filter out songs labelled ‘explicit’ on the app?
+102. Um hi @user, is there a reason I’ve received 3 ads on my premium account? Thanks! [link]
+103. @user Issue was fixed but now re-started. My account shows as free account although I pay for premium. Why does it keep doing this? [link]
+104. @user When can the public see your release notes? This is like one of the most basic things you can do. Still no update on Web Player to access link opening settings so that I can click spotify links from friends and automatically have it open in the desktop client.
+105. @user So it worked great yesterday and now it’s doing it again like randomly 😭
+106. @user As of today I have an unknown profile with an unknown email address linked to it in my account - how can I deleted it asap? Tx
+107. Why the heck can I drag a 'next up' song but not a current #song to a #playlist @user @user ? really weird #ux [link]
+108. @user I just want to add family to my account. Its not letting me 😥 [link]
+109. @user Any update @user ? this is starting to cost me too much, please fix the issue or I'll give @user another go.
+110. @user Dear Spotify! I just confirmed payment for a premium subscription, however an error page popped up when I was supposed to verify my student status. I checked my bank balance, and the payment was taken off, however my premium account isn't activated! Please help! x
+111. @user Question. Why can Spotify Desktop not see my Chromecast, but the iOS app can. If I want to cast to my TV from my laptop I have to start playing through my phone, THEN desktop sees it as the device I'm currently playing from, and lets me control it. It's weird.
+112. .@user hi my premium account has been hacked. How may I proceed from here? Thanks.
+113. @user -eg MJ, Queen, Rolling Stones, Beyoncé. I’m making a wedding playlist you see but usually listen to lesser known artists. No problem there -
+114. @user I’m talking like recently played for specific songs not just played playlist or artist of or from the song.
+115. @user No error messages. From ps4 via spotify app and from spotify option when you hold the ps4 button to control it from the dashboard.
+116. @user 1. Doesn't load up past the splash screen, so can't log out, etc. 2. I've restarted, and reinstalled, without success.
+117. @user The update resolved the issue by changing heart icon to plus icon thanks 😄
+118. @user my premium account has been hacked.. please help!
+119. @user My account was recently hacked and changed to Family account, something I did not do. How can I arrange a refund? Thanks.
+120. @user @user I thought we get @user reputation today? What's the deal? She said a week after release, which is today

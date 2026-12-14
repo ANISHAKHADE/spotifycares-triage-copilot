@@ -1,0 +1,68 @@
+You are labelling customer tweets sent to Spotify's support account. For EACH numbered tweet return one JSON object.
+
+intent - exactly one of:
+- playback_bug: Won't play, buffering, skipping, crash/freeze during playback, no audio.
+- account_access: Login, password, CSRF, hacked account, unexpected logout, email hijack.
+- billing_subscription: Premium charges, refunds, family/student plans, trial, paid but still free.
+- library_playlist: Missing playlists, liked songs gone, library wiped, follow/save issues.
+- device_platform: Connect, Bluetooth/car, Alexa/Roku/TV, desktop vs phone sync, casting.
+- ads_complaint: Ad frequency, volume, unskippable ads, free-tier ad experience.
+- catalog_availability: Song/album/podcast missing, region lock, greyed-out tracks, wrong version.
+- other_feedback: Feature requests, how-to, praise, Wrapped, policy, residual.
+
+Rules: (1) label the customer's MAIN problem. (2) Premium bought/paid but features or ads still wrong -> billing_subscription; ads or skip limits with no purchase mentioned -> ads_complaint. (3) Hacked/hijacked account, even if playlists vanished -> account_access. (4) Connect/car/speaker/TV/console problems -> device_platform even if audio cuts out. (5) Praise, thanks, feature requests, how-to, Wrapped, chatter -> other_feedback.
+escalate - true ONLY if a human must handle it instead of an automated reply: account takeover or unauthorized access; unauthorized/duplicate charges, fraud or scams; legal, privacy or data-breach threats; self-harm or safety. Otherwise false.
+ambiguous - true if the tweet cannot be classified without the earlier thread (e.g. a bare follow-up such as "I'm on iOS 11").
+
+Judge ONLY the tweet text. Output ONLY a JSON array, no commentary, one object per tweet:
+[{"id": 1, "intent": "playback_bug", "escalate": false, "ambiguous": false}]
+
+TWEETS:
+181. @user Another question. I have a Spotify account through tuncore. I don't control it what so ever. Is that possible to get verified.
+182. @user how would I go about recovering a stolen premium account?
+183. @user Okays, well its an Intel i7 Desktop running Fall Creators edi Windows 10 64bit. Spotify version is 1.0.66.478.g1296534d
+184. @user with Facebook linked, so can’t change password easily. Best course of action?
+185. @user Hi, yes it freezes my computer so i have to reboot it. I cant run the app on my laptop at all. Do i need to reinstall it again?
+186. @user I have premium but it says it’s not taking my payment till December, won’t let me do premium things😞 I can’t wait till Dec.
+187. @user why are you playing ads whilst music is playing halfway through ??
+188. @user OK. Thanks. If I wanted to import my existing iTunes to Spotify, how do I do it? Done in the past ages ago but want to copy latest. File- Import Playlists- iTunes does nothing
+189. @user Thank you. My account is set for the US.
+190. @user Which one do i go to I don't see one for being hacked??? [link]
+191. @user 1st of all good Monday morning! How can I text another user a message saying "hey I like your playlist, thanks for existing!"?
+192. Hey, @user, my account is frozen on an ad and won't play in any browser. Can't play the ad OR my music. Pls help!
+193. @user Thanks for the link but I don't think any of those situations apply to me.
+194. @user why a shuffle button as the green action on an album? This makes no sense, and drives me nuts on mobile. [link]
+195. @user thank you for putting Dave Matthews live series back on Spotify
+196. @user I mean that why Spotify Spain do not post anything of @user xdxd
+197. @user is there any way to improve the performance of the app on my iphone4, so it does not stutter all the time while playing songs?
+198. @user Hi, most apps will provide updates as to what new features or bugs that were fixed in latest version? Why have you adopted a copy paste vibe? [link]
+199. @user? On top of #playlists there is a big green button #Shuffle. That is the only choice. Most of the time I do not want to shuffle
+200. I hate how these ads get placed OVER the album art. Like, come on @user . [link]
+201. @user Your banner ads have started playing at the same time as songs -looping
+202. @user Keep getting adverts which play over the top of the music... doesn't seem right. Using web player. No browser extensions.
+203. @user I tried both of those things and nothing works. Restarted phone, logged out/back in, deleted/reinstalled app, reconnected to the WiFi and nothing fixed it. This also seems to be a problem multiple users are having
+204. Hey @user is there any way I can fix the issues with my songs skipping? (Almost like a scratched CD.) I have updated the app also uninstalled reinstalled the app onto my phone, but nothing has worked.
+205. @user this has been happening for months and i'm going crazy! i will name my first born son 'spotify cares' if you can help me please and thank you in advance
+206. @user It works fine on my tablet. I guess it's just an issue with my phone.
+207. @user Both. Maybe you misunderstood :) it’s not the complete audio drops out.It is a “tk tk tk tk” in the background of the music which shouldn’t
+208. @user i’m a tcc student it keeps saying that i can’t get a student discount anymore???
+209. @user It's set up on Google Home. The app is also on my smartphone, but a rarely open it.
+210. @user It's iPhone 10.3.3 (?) and it's 8.4.22.515. Thank you
+211. @user @user @user @user Put Angel Deliver in it also. Thank you
+212. @user You can help me by giving me my box of KitKat's. 😆
+213. @user hey I am not able to update my card info online...what's going on?! It keeps freezing.
+214. @user It seems to be ok now. I turned off large Text and turned it back on. Note the reset procedure you specified is not correct for iPhone 7! Regards.
+215. @user @user my iOS app has been very very glitchy! Is this because of the iOS update?
+216. @user @user That playlist are in my account too? our accounts are hacked? Or spotify did this himself?
+217. @user Alright, thanks! I will subscribe to Spotify Premium today. ☺️
+218. @user Okay thank you. It’s just frustrating I keep hitting capacity and I don’t even think I have that many albums saved.
+219. @user @user You're playing Christmas ads way too damn early. Can you not? Thnx.
+220. @user Hi, my app crashes every time I press the “radio” button. How can I fix this?? I neeeeeeed to listen to my 80s radio 😂 thanks
+221. @user I guess so. Whenever I have it playing it automatically connects to my phone when I don't want it to or vice versa.
+222. @user it would be great if when I purchased a gift it got sent when you took the money for it. Still waiting and haven't received a emailed receipt either.
+223. @user This is all it does and IOS 11.1.1 and software 8.4.27.895 never had a issue till I got the iPhone X [link]
+224. @user I keep having playback problems, every few tracks playback will stop for no apparent reason and need manually restarting
+225. @user Hi. Does the family plan cost $14.99 or $8.99?
+226. @user If I then press the volume button I get a completely random list of items that do include(some of?)the queue,but with other stuff first.????
+227. @user y’all really need to allow spotify in middle eastern countries asap
+228. @user hi - I didn’t realise I was being charged for premium. My account was set to free so ads on. Help!

@@ -1,0 +1,28 @@
+{
+  "n_pairs": 21033,
+  "n_labeled": 7414,
+  "n_golden": 224,
+  "n_train": 1711,
+  "n_index": 1800,
+  "embed_backend": "sentence-transformers (all-MiniLM-L6-v2)",
+  "golden_per_intent": {
+    "playback_bug": 28,
+    "account_access": 28,
+    "billing_subscription": 28,
+    "library_playlist": 28,
+    "device_platform": 28,
+    "ads_complaint": 28,
+    "catalog_availability": 28,
+    "other_feedback": 28
+  },
+  "golden_sources": {
+    "lf_agree": 219,
+    "lf_only": 5
+  },
+  "golden_escalate_rate": 0.004464285714285714,
+  "protocol": {
+    "sampling": "stratified 28/intent from LF\u2229kNN agreement, hold-out from train",
+    "author_role": "taxonomy, seed exemplars, LF design, conflict policy; not 224 serial clicks",
+    "redaction": "@handles \u2192 @user, URLs \u2192 [link], agent initials stripped"
+  }
+}

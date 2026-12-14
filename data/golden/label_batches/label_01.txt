@@ -1,0 +1,80 @@
+You are labelling customer tweets sent to Spotify's support account. For EACH numbered tweet return one JSON object.
+
+intent - exactly one of:
+- playback_bug: Won't play, buffering, skipping, crash/freeze during playback, no audio.
+- account_access: Login, password, CSRF, hacked account, unexpected logout, email hijack.
+- billing_subscription: Premium charges, refunds, family/student plans, trial, paid but still free.
+- library_playlist: Missing playlists, liked songs gone, library wiped, follow/save issues.
+- device_platform: Connect, Bluetooth/car, Alexa/Roku/TV, desktop vs phone sync, casting.
+- ads_complaint: Ad frequency, volume, unskippable ads, free-tier ad experience.
+- catalog_availability: Song/album/podcast missing, region lock, greyed-out tracks, wrong version.
+- other_feedback: Feature requests, how-to, praise, Wrapped, policy, residual.
+
+Rules: (1) label the customer's MAIN problem. (2) Premium bought/paid but features or ads still wrong -> billing_subscription; ads or skip limits with no purchase mentioned -> ads_complaint. (3) Hacked/hijacked account, even if playlists vanished -> account_access. (4) Connect/car/speaker/TV/console problems -> device_platform even if audio cuts out. (5) Praise, thanks, feature requests, how-to, Wrapped, chatter -> other_feedback.
+escalate - true ONLY if a human must handle it instead of an automated reply: account takeover or unauthorized access; unauthorized/duplicate charges, fraud or scams; legal, privacy or data-breach threats; self-harm or safety. Otherwise false.
+ambiguous - true if the tweet cannot be classified without the earlier thread (e.g. a bare follow-up such as "I'm on iOS 11").
+
+Judge ONLY the tweet text. Output ONLY a JSON array, no commentary, one object per tweet:
+[{"id": 1, "intent": "playback_bug", "escalate": false, "ambiguous": false}]
+
+TWEETS:
+1. @user No thanks, I don't really want to be suggested Premium.
+2. @user Now when I try to create a new account with my facebook login, it says "Oops! Something went wrong, please try again or check out our help area" and I can't login with it either. So it's useless, even though it's a different email than the work acct? Plz.. help me I keep Premium.
+3. @user I can't change my password because there is a "CSRF TOKEN IS INVALID" :( this makes me sad
+4. @user I renewed my Spotify subscription and it says it’ll renew on the 19th. Why isn’t it immediate. I can’t go 4 more days without premium pls help
+5. @user Ah that got it. I was confusing the two different icons (lines / dots). Thanks a lot, been wanting that for months.
+6. @user Cant update payment info because mobile site routes me to student plan which i dont have. What do?
+7. @user You sound like a bot, you know? The issue is all over your community.
+8. @user each update removes the songs I had available for offline, if they were only saved and not in a playlist. I then have to manually download each one from memory.
+9. @user Found out what it did shortly after n got v excited thank u for this x
+10. @user Hi, I'm having an issue with local files. I imported several mp3 files to a playlist on the Spotify library on my MacBook, and they showed up fine on my phone so I was happy. Then I signed into my OTHER computer and they weren't there. How do I fix this?
+11. @user hi, i think my account got hacked. i sometimes found playlist NOT created by me and i see unkown devices in my list. what should i do? i logged out from every device but it didnt work
+12. @user Hello, I need some help with Premium, I got charged twice and I'm still on free. Pls halp
+13. @user I get this error every time I try and play Beck and David Bowie. Across devices, reinstalled app, turned off local playback. ? [link]
+14. @user Hi I am having problems, please see my DM. Thank you!
+15. @user But also can I have some of that #ad money?
+16. @user got a bug report for you: whenever I hit the share button on a song Spotify crashes. Android user, Google pixel 😊
+17. @user @user can yall stop charging me i canceled my subscription in fricken october u money hungry doo doo heads
+18. @user your web player won't work on my laptop, the play button is grayed out and music won't play. Logging out/back in does nothing.
+19. @user Hi, I already had a premiumstudentaccount but now I also joined the familypremium account, how can I cancel my premiumstudent?
+20. @user I can’t add my wife to family plan; I definitely consider her family. Did everything right but think your email’s link to tokenized page not working. I def know my credit card’s working. :)
+21. @user can you help get my daughter on my family plan. No option to cancel her current free subscription
+22. @user I can not remember I have EVER listened to the Scorpions on Spotify, but I may be wrong on that. It’s also very far from the usual styles I listen to, that’s why I was so surprised. OTOH, I often like out-of-band suggestions from Spotify.
+23. @user yes I already did that before I asked my initial question (about importing smart playlists).
+24. @user it shows the whole list but i once i click on a certain song it only plays a preview?
+25. @user - how can i report an issue with my family premium account? My family member got kicked out of plan and cannot re-join / login
+26. @user why has my premium account now deleted all my songs (no offline access) 3 times in 1 week?
+27. @user I only use chrome, it stops and freezes whenever I doing other things.
+28. @user hey Spotify, so my account rolled off of student discount to premium after a year. I went to put it back on it and it worked, but now Hulu won't work (student discount doesn't kick back in till next month, 12/12). Is there any way to get Hulu back until then? Thanks
+29. @user It just said to browse for music as if i never added a song before.
+30. @user I've tried to use the contact form on the website and haven't heard anything back. I never received my Starbucks Stars code for signing up for the 60-day free membership.
+31. @user I was just disconnected in a live chat right after my account was shut down to verify my payment. Someone was using my Spotify account. Now I can't log in to reconnect to live chat and verify my first receipt. What should I do?
+32. @user FYI the update you put out yesterday didn’t correct the issue 😡😡😡😡
+33. @user I want to pay through the network(Thailand) and no promotion 3 months ฿13 [link]
+34. Hey @user Your service launching whenever I start my computer - despite me turning off that feature -- is getting pretty old, so is not having anyone to reach out for help. This is a known issue that is unresolved in the forums.
+35. @user I have Spotify premium. I listen to Majid Jordan a lot but haven't received Super fan status. How can i get the presale code?
+36. @user Nevermind, that was only for the time capsule playlist. I like the UI, will this be default in the future?
+37. @user Can you credit my last 2 months that went through on my Mastercard and charge the 2 months back on my new Visa card
+38. @user This appears to have solved the issue for now. I will be in touch if I experience any further problems. Thank you! (cc: @user)
+39. @user I’m fairly certain my Spotify premium account got hacked. Could you check into it for me?
+40. @user It’s gone back to normal after about an hour of constantly freezing. If it freezes again, I’ll try that. Thanks for your help 😊
+41. .@user Do we need to be signed up for Spotify promotional emails to get the Year in Review like last year? Or did that change?
+42. @user Stop showing me diaper ads. I don't have a baby.
+43. @user Well don't you think you should re-evaluate your advertising campaign to 'UNiDAYS members' rather than 'students'?
+44. @user What an irony You reply with a voice message that doesn't play in my country 😂😂😂
+45. @user I can t send you a private message, my screen turns dark grey-shows like a filter on top of the screen ...
+46. @user @user We can view the stats pages but there hasn't been data updates since Sept. 23. Maybe related?
+47. So @user @user @user: three days later you’re still advertising a sale to me for which I’m geographically ineligible, this time on Facebook. You know you can choose where you want your ads to display on FB, don’t you? [link]
+48. @user can you please not charge me 10$ when I'm a struggling college student... yall are saying I'm not bc I'll send you 40k bill. Times are hard these days #refund
+49. @user Thanks but if you read the app reviews on the windows store you will see its the mobile app that has the issue not user accounts. [link]
+50. @user I forgot all my info on my account. If I could just stop he payments and start over on a new account that would be helpful
+51. @user I just sent you a direct message with an issue I'm having with some songs...could be two albums that have been affected
+52. @user @user you’re an angel app. thanks for having my back lmao
+53. @user please help me get back into my spotify account. it got hacked and then your customer service apparently canceled my account and I can't use the chat or the help site because i can't log in.
+54. @user Hello, I have upgraded to Family but every time I try to add a user, I get a blank page. Can you help please? thank you
+55. @user HELP!!! My account has been hacked AGAIN! I am very upset with your service!
+56. @user my Spotify says it's playing Come and Get Your Love, but I'm hearing Gloria Gaynor instead. [link]
+57. @user I had a new card issued to me and I have been trying to update my billing on Spotify and it will not get past the continue button after I input all my info. Someone call me! I don’t want to stop my subscription #iLoveSpotify
+58. @user hello! i can only see up to 3 people i follow on my friend activity. is there anything i can do to fix this?
+59. @user Desktop and Mobile Apps, mainly seeing issues with the monthly listeners.
+60. @user copyright information is duplicated on the windows app. [link]

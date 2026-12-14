@@ -1,0 +1,37 @@
+gid,slice,intent,pred,conf,ambiguous,customer_text
+165,B_strat,library_playlist,other_feedback,0.9651278630863941,False,Kindly feature @user’s Damn I Love You on Today’s Top Hits please dear @user @user @user ♥️♥️ [link]
+95,A_random,account_access,library_playlist,0.9403410746757621,False,@user @user my playlists were all deleted and now someone named kamil is listening on my account. Any ideas? [link]
+15,B_strat,other_feedback,ads_complaint,0.9333095923792236,False,@user But also can I have some of that #ad money?
+211,B_strat,catalog_availability,other_feedback,0.9242723874573863,False,@user @user @user @user Put Angel Deliver in it also. Thank you
+179,C_risk,device_platform,playback_bug,0.8598000641890942,False,"@user On iPhone X, the Spotify app will not resume music after taking a phone call without fully closing and restarting the app. This issue was not present when using iOS 11 on other iOS devices, so i assume it's lack of iPhone X support."
+77,B_strat,catalog_availability,other_feedback,0.8483167205213773,False,@user Thank you but it's been almost a year half now 😭😭😭 at least get Formation pleaseee 🙏🏼🙏🏼
+59,B_strat,other_feedback,device_platform,0.7713197271525518,False,"@user Desktop and Mobile Apps, mainly seeing issues with the monthly listeners."
+217,A_random,billing_subscription,other_feedback,0.7705372296431582,False,"@user Alright, thanks! I will subscribe to Spotify Premium today. ☺️"
+116,B_strat,playback_bug,account_access,0.6829505419271776,False,"@user 1. Doesn't load up past the splash screen, so can't log out, etc. 2. I've restarted, and reinstalled, without success."
+194,A_random,device_platform,catalog_availability,0.6449121340654289,False,"@user why a shuffle button as the green action on an album? This makes no sense, and drives me nuts on mobile. [link]"
+133,C_risk,other_feedback,library_playlist,0.6223572871568914,True,"@user Thanks for the obvious ""tip"" of saving them next time; i actually figured out a small hack to get them and was able to retrieve them anyway."
+189,B_strat,account_access,other_feedback,0.5641064320652978,False,@user Thank you. My account is set for the US.
+213,B_strat,billing_subscription,playback_bug,0.5551680302046222,False,@user hey I am not able to update my card info online...what's going on?! It keeps freezing.
+169,B_strat,catalog_availability,library_playlist,0.5403551980969721,False,"@user Keep getting the message ""song not available"" for ALL songs in my playlists and also yours. Premium is paid. Whats wrong?"
+119,C_risk,account_access,billing_subscription,0.5166511258768055,False,"@user My account was recently hacked and changed to Family account, something I did not do. How can I arrange a refund? Thanks."
+158,B_strat,playback_bug,account_access,0.4961312553491537,True,"@user @user Same issue. iOS. Logged out of app -- restarted device -- logged in -- same behavior, same issue"
+141,A_random,device_platform,other_feedback,0.483267215400826,False,"@user Like, to repro, hit Cmd+L to select the search bar, enter an artist name, then try to use the keyboard to select the result you want"
+132,A_random,playback_bug,library_playlist,0.46319181777847884,False,@user Why is my music on my phone randomly pausing and say it's playing suggested songs rather than the playlist I asked for?
+207,B_strat,playback_bug,catalog_availability,0.440165154545406,False,@user Both. Maybe you misunderstood :) it’s not the complete audio drops out.It is a “tk tk tk tk” in the background of the music which shouldn’t
+163,C_risk,device_platform,playback_bug,0.4400541025673308,False,"@user Fixed the issue by loading the Spotify app and trying to play a song there, cleared the issue across the account."
+223,C_risk,device_platform,other_feedback,0.4382122900852532,False,@user This is all it does and IOS 11.1.1 and software 8.4.27.895 never had a issue till I got the iPhone X [link]
+171,C_risk,device_platform,playback_bug,0.435917225741937,False,"@user hi there I didn't *think* it was High Sierra, which I updated a while ago, as I only noticed when updated Spotify this morning. Was working yesterday. BUT same issue with iTunes. What you think?"
+93,B_strat,device_platform,other_feedback,0.4199305694110206,False,@user @user when are you finally going to release the new #spotify app for our #LG smart tv?
+167,A_random,playback_bug,other_feedback,0.41421648726651644,True,@user Yeah actually that was the last thing I just tried. It's been like this for a few weeks.
+101,A_random,other_feedback,library_playlist,0.411527031563767,False,@user Is there a way to filter out songs labelled ‘explicit’ on the app?
+117,C_risk,other_feedback,device_platform,0.4019512027600094,False,@user The update resolved the issue by changing heart icon to plus icon thanks 😄
+172,C_risk,other_feedback,playback_bug,0.3879719215692401,False,"@user I work on a digital product myself. If such an issue were occurring, I myself, as well as my tech team, would really want to be aware of it."
+105,A_random,playback_bug,account_access,0.3820553331285128,True,@user So it worked great yesterday and now it’s doing it again like randomly 😭
+34,B_strat,device_platform,other_feedback,0.3776455962294335,False,"Hey @user Your service launching whenever I start my computer - despite me turning off that feature -- is getting pretty old, so is not having anyone to reach out for help. This is a known issue that is unresolved in the forums."
+215,A_random,device_platform,playback_bug,0.3731735172754399,False,@user @user my iOS app has been very very glitchy! Is this because of the iOS update?
+214,A_random,device_platform,other_feedback,0.37170767099169466,True,@user It seems to be ok now. I turned off large Text and turned it back on. Note the reset procedure you specified is not correct for iPhone 7! Regards.
+29,A_random,library_playlist,catalog_availability,0.2872531832219169,False,@user It just said to browse for music as if i never added a song before.
+44,A_random,catalog_availability,playback_bug,0.274679570415693,False,@user What an irony You reply with a voice message that doesn't play in my country 😂😂😂
+58,A_random,library_playlist,account_access,0.21260341430297722,False,@user hello! i can only see up to 3 people i follow on my friend activity. is there anything i can do to fix this?
+130,C_risk,playback_bug,library_playlist,0.20760813424105318,False,"still having this issue and I know I'm not alone. Any ideas, @user ? I was in a meeting yesterday and OutKast unpaused randomly"
+120,A_random,other_feedback,catalog_availability,0.19833080594144967,False,"@user @user I thought we get @user reputation today? What's the deal? She said a week after release, which is today"

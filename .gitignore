@@ -1,0 +1,38 @@
+# Secrets & local env
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Raw tweet corpus — X terms forbid bulk public redistribution
+data/raw/
+*.csv.gz
+twcs.csv
+
+# Generated artifacts (rebuild with scripts/prepare_data.py)
+data/processed/
+data/index/
+data/models/
+eval/results/*.json
+eval/results/*.png
+.cache/
+chroma/
+*.pkl
+*.joblib
+
+# Keep labelled golden set + taxonomy
+!data/golden/
+!data/intents.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.pdf
+reports/logs/
+*.py[cod]

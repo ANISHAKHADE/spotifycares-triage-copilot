@@ -1,0 +1,14 @@
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.5.1
+sentence-transformers==3.0.1
+joblib>=1.3.0
+python-dotenv>=1.0.0
+streamlit==1.37.0
+pyarrow==17.0.0
+tqdm>=4.66.0
+pyyaml>=6.0
+# optional LLM drafting / judge
+anthropic>=0.34.0
+# optional download
+kaggle>=1.6.17
