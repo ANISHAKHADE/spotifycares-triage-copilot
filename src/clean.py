@@ -50,3 +50,16 @@ def is_dm_redirect(reply: str) -> bool:
 def customer_core(text: str) -> str:
     """Strip mentions so length/keyword checks see the actual issue."""
     return WHITESPACE_RE.sub(" ", MENTION_RE.sub(" ", str(text))).strip()
+
+
+# A greeting like "Hey Wagner, ..." exposes a real customer's first name. The public demo must not show it.
+_GREETING_NAME_RE = re.compile(
+    r"\b((?i:hey|hi|hello|hiya|dear))\s+"
+    r"(?!(?i:there|spotify|guys|all|team|friend|friends|everyone|premium|free|we|our|can|could|please|thanks|thank|sorry|just|let|are|is|it|you|your|if|so|hope|this|that|the|a|an|i|im)\b)"
+    r"([A-Z][a-z]{1,14})\b"
+)
+
+
+def scrub_names(text: str) -> str:
+    """Heuristic: replace a capitalised first name right after a greeting with 'there'. Names elsewhere in a reply can be missed."""
+    return _GREETING_NAME_RE.sub(r"\1 there", text)

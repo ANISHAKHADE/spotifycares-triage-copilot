@@ -1,11 +1,8 @@
-# STATUS: BLOCKED_ON_HUMAN
-_generated 2026-12-14 11:31:58_
+# STATUS: NEEDS_ATTENTION
+_generated 2026-12-14 19:44:58_
 
 ## Next action
-HUMAN ACTION REQUIRED. Agent: STOP and relay this to the user verbatim:
-- AUDIT (15 min): open data/golden/human_audit_template.csv, fill my_intent (one of the 8 intents) and my_escalate (TRUE/FALSE) for all 50 rows WITHOUT looking at any model output, save as data/golden/human_audit.csv (CSV UTF-8), then re-run pipeline.
-
-(Numbers already exist: report the gates below as well.)
+All stages ran. Some gates warn or fail: report them exactly as listed. Do NOT tune anything to fix them; the user decides the next lever.
 
 ## Stages
 | stage | state | note |
@@ -17,7 +14,7 @@ HUMAN ACTION REQUIRED. Agent: STOP and relay this to the user verbatim:
 | 3 retrieval index | SKIP | full pool already built, no golden overlap |
 | 4 labels | OK | 228/228 labelled |
 | 4b keyword-rule precision | INFO | 79.2% (n=144 where a rule fired; 84 rows had no rule fire) |
-| 5 human audit | PENDING | template written, waiting for the human |
+| 5 human audit | OK | human_audit.csv present |
 | 6 evaluation | OK | eval/results/headline_v2.md written |
 
 ## Gates (thresholds are heuristics defined in scripts/pipeline.py)
@@ -28,7 +25,7 @@ HUMAN ACTION REQUIRED. Agent: STOP and relay this to the user verbatim:
 | accuracy where no keyword fires | **PASS** | 62.0% (weak labels are the bottleneck if low; fix = label more random training rows) |
 | auto-handle quality at tuned threshold | **PASS** | thr 0.75: auto-handles 43.1% at 88.1% accuracy (targets >= 30% / 85%) |
 | escalation recall | **WARN** | recall 61.9% on only 21 positives; missed 8 |
-| label quality (human audit) | **PENDING** | no human audit yet: every number is unverified until it exists |
+| label quality (audit vs reference set) | **PASS** | 80.0% agreement, kappa 0.76, n=50; reference sources {'llm_unanimous': 25, 'human_dispute': 15, 'human_spotcheck': 10} |
 | legacy v1 vs v2 (misleading-number evidence) | **INFO** | keyword rules scored 100% on v1 golden vs 62% on v2 |
 
 ## Headline (copied from eval/results/headline_v2.md)

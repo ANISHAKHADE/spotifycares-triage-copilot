@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from src.embeddings import embed
+from src.clean import scrub_names
 
 
 @dataclass
@@ -29,7 +30,7 @@ class RetrievalIndex:
         return [
             {
                 "customer_text": self.customer_texts[i],
-                "agent_reply": self.agent_replies[i],
+                "agent_reply": scrub_names(self.agent_replies[i]),
                 "intent": self.intents[i],
                 "score": float(scores[i]),
                 "is_dm": bool(self.is_dm[i]),

@@ -36,3 +36,6 @@ Thumbs.db
 *.pdf
 reports/logs/
 *.py[cod]
+deploy/
+PROJECT_SNAPSHOT.md
+reports/FROZEN.json

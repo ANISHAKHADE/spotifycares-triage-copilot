@@ -1,0 +1,70 @@
+You are labelling customer tweets sent to Spotify's support account. For EACH numbered tweet return one JSON object.
+
+intent - exactly one of:
+- playback_bug: Won't play, buffering, skipping, crash/freeze during playback, no audio.
+- account_access: Login, password, CSRF, hacked account, unexpected logout, email hijack.
+- billing_subscription: Premium charges, refunds, family/student plans, trial, paid but still free.
+- library_playlist: Missing playlists, liked songs gone, library wiped, follow/save issues.
+- device_platform: Connect, Bluetooth/car, Alexa/Roku/TV, desktop vs phone sync, casting.
+- ads_complaint: Ad frequency, volume, unskippable ads, free-tier ad experience.
+- catalog_availability: Song/album/podcast missing, region lock, greyed-out tracks, wrong version.
+- other_feedback: Feature requests, how-to, praise, Wrapped, policy, residual.
+
+Rules: (1) label the customer's MAIN problem. (2) Premium bought/paid but features or ads still wrong -> billing_subscription; ads or skip limits with no purchase mentioned -> ads_complaint. (3) Hacked/hijacked account, even if playlists vanished -> account_access. (4) Connect/car/speaker/TV/console problems -> device_platform even if audio cuts out. (5) Praise, thanks, feature requests, how-to, Wrapped, chatter -> other_feedback.
+escalate - true ONLY if a human must handle it instead of an automated reply: account takeover or unauthorized access; unauthorized/duplicate charges, fraud or scams; legal, privacy or data-breach threats; self-harm or safety. Otherwise false.
+ambiguous - true if the tweet cannot be classified without the earlier thread (e.g. a bare follow-up such as "I'm on iOS 11").
+
+Judge ONLY the tweet text. Output ONLY a JSON array, no commentary, one object per tweet:
+[{"id": 1, "intent": "playback_bug", "escalate": false, "ambiguous": false}]
+
+TWEETS:
+84. Hey @user, what the hell is going on with your Family account? I have been paying $17.99 per month but my wife can't logon. She has accepted the invitation but is still prompted to upgrade. And also, why don't you have a support forum? Worst service ever.
+224. @user I keep having playback problems, every few tracks playback will stop for no apparent reason and need manually restarting
+144. @user having issues trying to change my form of payment for premium, getting a 'csfr token invalid' message, apparently you have had this issue for some time, I've tried to clearing of cache and cookies, even tried a different browser, how do we fix this??
+117. @user The update resolved the issue by changing heart icon to plus icon thanks 😄
+121. @user Is it possible to either get a student account or discount as a non-profit if a higher educational institution would like to use Spotify for work purposes?
+125. Would love to take advantage of the $99/year offer, but can't get it to work. Facing the issue on both desktop and mobile web. @user [link]
+78. @user Sorry - why would I want to revoke access? I want to use Spotify on my sonos..:
+199. @user? On top of #playlists there is a big green button #Shuffle. That is the only choice. Most of the time I do not want to shuffle
+218. @user Okay thank you. It’s just frustrating I keep hitting capacity and I don’t even think I have that many albums saved.
+140. @user @user My premium account was hacked. My playlists are gone and none of my family accounts can login.
+176. @user No it didn't crash. I was cooking dinner and heard about 3 songs. Each song is about 2-3 mins. After the third song the ad played.
+34. Hey @user Your service launching whenever I start my computer - despite me turning off that feature -- is getting pretty old, so is not having anyone to reach out for help. This is a known issue that is unresolved in the forums.
+228. @user hi - I didn’t realise I was being charged for premium. My account was set to free so ads on. Help!
+134. @user I'm just a single, premium subscriber hoping to make my life and playlists easier to maneuver.
+100. @user I have a problem to add to family plan, can you help me?
+15. @user But also can I have some of that #ad money?
+83. @user . I REALLY need help right now. I recently signed up for premium. And it was working just fine. Then later today it logged me out and my log in info wasn't working...(there's more but I can't fit it all in one tweet)
+109. @user Any update @user ? this is starting to cost me too much, please fix the issue or I'll give @user another go.
+147. @user my Hulu account has been cancelled and Hulu is saying it's an issue with my spotify. Help
+72. @user hey Spotify! I created a new student account and it’s using my password as my actual username. Is there a way to fix this?
+124. @user Hi! I have an issue updating my CC info. Can you please help me?
+2. @user Now when I try to create a new account with my facebook login, it says "Oops! Something went wrong, please try again or check out our help area" and I can't login with it either. So it's useless, even though it's a different email than the work acct? Plz.. help me I keep Premium.
+19. @user Hi, I already had a premiumstudentaccount but now I also joined the familypremium account, how can I cancel my premiumstudent?
+219. @user @user You're playing Christmas ads way too damn early. Can you not? Thnx.
+111. @user Question. Why can Spotify Desktop not see my Chromecast, but the iOS app can. If I want to cast to my TV from my laptop I have to start playing through my phone, THEN desktop sees it as the device I'm currently playing from, and lets me control it. It's weird.
+113. @user -eg MJ, Queen, Rolling Stones, Beyoncé. I’m making a wedding playlist you see but usually listen to lesser known artists. No problem there -
+217. @user Alright, thanks! I will subscribe to Spotify Premium today. ☺️
+12. @user Hello, I need some help with Premium, I got charged twice and I'm still on free. Pls halp
+44. @user What an irony You reply with a voice message that doesn't play in my country 😂😂😂
+212. @user You can help me by giving me my box of KitKat's. 😆
+151. @user It seems to be the same issue that iPhoneX users are seeing as well.
+82. @user Thank you thank you thank you! For getting this fixed in the latest release. Not being able to share songs from Spotify was painful!
+77. @user Thank you but it's been almost a year half now 😭😭😭 at least get Formation pleaseee 🙏🏼🙏🏼
+148. @user i paid using paymaya in student discount, yet my account is still in spotify free..
+40. @user It’s gone back to normal after about an hour of constantly freezing. If it freezes again, I’ll try that. Thanks for your help 😊
+221. @user I guess so. Whenever I have it playing it automatically connects to my phone when I don't want it to or vice versa.
+208. @user i’m a tcc student it keeps saying that i can’t get a student discount anymore???
+93. @user @user when are you finally going to release the new #spotify app for our #LG smart tv?
+89. @user Help! I can’t login with my username and password. There’s a workaround where i use my Facebook account, but i’d like to recover my password. Unfortunately the e-mail address is not active. Can you help me?,
+188. @user OK. Thanks. If I wanted to import my existing iTunes to Spotify, how do I do it? Done in the past ages ago but want to copy latest. File- Import Playlists- iTunes does nothing
+214. @user It seems to be ok now. I turned off large Text and turned it back on. Note the reset procedure you specified is not correct for iPhone 7! Regards.
+158. @user @user Same issue. iOS. Logged out of app -- restarted device -- logged in -- same behavior, same issue
+35. @user I have Spotify premium. I listen to Majid Jordan a lot but haven't received Super fan status. How can i get the presale code?
+48. @user can you please not charge me 10$ when I'm a struggling college student... yall are saying I'm not bc I'll send you 40k bill. Times are hard these days #refund
+46. @user @user We can view the stats pages but there hasn't been data updates since Sept. 23. Maybe related?
+155. @user I was surprised to see one of my fav Christmas tracks by @user wasn't on the "Christmas in Canada" 🇨🇦 playlist @user. I enjoy hearing it every year! [link]
+49. @user Thanks but if you read the app reviews on the windows store you will see its the mobile app that has the issue not user accounts. [link]
+216. @user @user That playlist are in my account too? our accounts are hacked? Or spotify did this himself?
+193. @user Thanks for the link but I don't think any of those situations apply to me.
+7. @user You sound like a bot, you know? The issue is all over your community.

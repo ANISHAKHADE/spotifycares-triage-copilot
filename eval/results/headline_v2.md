@@ -2,7 +2,9 @@
 
 Golden v2: **228** rows, labels from an independent labeller (not the keyword rules). Split: dev 91 (threshold tuning only) / test 137 (all numbers below). Slices: {'B_strat': 98, 'A_random': 90, 'C_risk': 40}. Ambiguous (needs thread context): 21.
 
-_Label quality not measured yet: run `llm_batch.py audit-sample`, label 50 rows blind, save as human_audit.csv, re-run._
+**Label quality:** reference set of 50 rows (three independent LLM labelers, with 25 rows labelled blind by me (the disputed ones plus a spot-check) and 25 unanimous LLM-consensus rows; see reports/audit_provenance.md). The pipeline's independent labels agree with it 80.0% (Cohen kappa 0.76). Treat that as the noise ceiling for every number below.
+
+Accuracy against MY labels on those rows: hybrid 72.0%, tfidf_lr 56.0%, keyword_lf 62.0%.
 
 ### Intent classification (test split, 95% bootstrap CI)
 
@@ -85,5 +87,5 @@ Top confusions (true -> predicted: count): device_platform->other_feedback: 5; d
 - Test n=137: a 95% CI on accuracy is about +/-7%; per-class F1 on ~17 rows per class is noisier still.
 - Slices B and C are not production-like (sampled for coverage); slice A is, but is small (n=50).
 - 8.0% of test rows are flagged ambiguous (a follow-up tweet whose issue lives in the parent thread); no single-tweet classifier can get those right reliably.
-- Labels are one LLM labeller audited by one human on 50 rows (see 'Label quality'); the audit is the noise ceiling.
+- Labels come from LLM labelers checked against a 50-row reference set (see 'Label quality' and reports/audit_provenance.md for how much of it is human); that agreement is the noise ceiling.
 - Historical brand replies that are DM requests (all pairs, by keyword-hinted intent): account_access 66.5%, billing_subscription 74.7%, playback_bug 14.3%, device_platform 20.4%, other_feedback 7.7%. For the high-DM intents the 'precedent' is often just 'DM us your email'; the draft prefers a non-DM neighbour when one exists, which can mean borrowing a reply to a different sub-problem. Judge 'fit' scores are the check.

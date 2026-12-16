@@ -225,7 +225,20 @@ def main(argv=None):
         if len(h):
             kap = cohen_kappa_score(h["my_intent"], h["intent"])
             res["label_audit"] = {"n": len(h), "intent_agreement": float((h["my_intent"] == h["intent"]).mean()), "kappa": float(kap)}
-            md.append(f"**Label quality:** on {len(h)} rows I labelled blind myself, the independent labels agree with me "
+            dp = Path(config.HUMAN_AUDIT_PATH).with_name("human_audit_DRAFT.csv")
+            if "source" in h_raw.columns:
+                src = h_raw["source"].astype(str).value_counts().to_dict()
+                res["label_audit"]["sources"] = src
+                nh, nu = sum(v for k, v in src.items() if k.startswith("human")), src.get("llm_unanimous", 0)
+                how = (f"three independent LLM labelers, with {nh} rows labelled blind by me (the disputed ones plus a spot-check) "
+                       f"and {nu} unanimous LLM-consensus rows; see reports/audit_provenance.md")
+            elif dp.exists():
+                nb = int(read_csv_any(dp)["blind"].astype(str).eq("Y").sum())
+                how = (f"audited myself ({nb} labelled blind, the rest reviewed against an LLM draft: anchoring can inflate agreement, "
+                       "see reports/audit_overrides.md)")
+            else:
+                how = "labelled blind myself"
+            md.append(f"**Label quality:** reference set of {len(h)} rows ({how}). The pipeline's independent labels agree with it "
                       f"{f(res['label_audit']['intent_agreement'])} (Cohen kappa {kap:.2f}). Treat that as the noise ceiling for every number below.\n")
             for k in ("hybrid", "tfidf_lr", "keyword_lf"):
                 hh = h.merge(frames[k][["gid", "pred"]], on="gid")
@@ -365,7 +378,7 @@ def main(argv=None):
     md.append(f"- Test n={len(hy)}: a 95% CI on accuracy is about +/-{(res['systems']['hybrid']['acc_ci'][1] - res['systems']['hybrid']['acc_ci'][0]) / 2:.0%}; per-class F1 on ~{len(hy) // 8} rows per class is noisier still.")
     md.append(f"- Slices B and C are not production-like (sampled for coverage); slice A is, but is small (n={res['systems']['hybrid']['n_sliceA']}).")
     md.append(f"- {f(amb)} of test rows are flagged ambiguous (a follow-up tweet whose issue lives in the parent thread); no single-tweet classifier can get those right reliably.")
-    md.append("- Labels are one LLM labeller audited by one human on 50 rows (see 'Label quality'); the audit is the noise ceiling.")
+    md.append("- Labels come from LLM labelers checked against a 50-row reference set (see 'Label quality' and reports/audit_provenance.md for how much of it is human); that agreement is the noise ceiling.")
     dm_by = pairs.assign(lf=[lf_vote(t)[0] for t in pairs["customer_text"]]).groupby("lf")["is_dm"].mean()
     md.append("- Historical brand replies that are DM requests (all pairs, by keyword-hinted intent): "
               + ", ".join(f"{i} {f(dm_by.get(i))}" for i in ("account_access", "billing_subscription", "playback_bug", "device_platform", "other_feedback"))

@@ -1,0 +1,26 @@
+﻿gid,customer_text,my_intent,my_escalate
+228,"@user hi - I didn't realise I was being charged for premium. My account was set to free so ads on. Help!",billing_subscription,TRUE
+219,"@user @user You're playing Christmas ads way too damn early. Can you not? Thnx.",ads_complaint,FALSE
+134,"@user I'm just a single, premium subscriber hoping to make my life and playlists easier to maneuver.",other_feedback,FALSE
+34,"Hey @user Your service launching whenever I start my computer - despite me turning off that feature -- is getting pretty old, so is not having anyone to reach out for help. This is a known issue that is unresolved in the forums.",other_feedback,FALSE
+2,"@user Now when I try to create a new account with my facebook login, it says ""Oops! Something went wrong, please try again or check out our help area"" and I can't login with it either. So it's useless, even though it's a different email than the work acct? Plz.. help me I keep Premium.",account_access,FALSE
+89,"@user Help! I can't login with my username and password. There's a workaround where i use my Facebook account, but i'd like to recover my password. Unfortunately the e-mail address is not active. Can you help me?",account_access,FALSE
+148,"@user i paid using paymaya in student discount, yet my account is still in spotify free..",billing_subscription,FALSE
+109,"@user Any update @user ? this is starting to cost me too much, please fix the issue or I'll give @user another go.",billing_subscription,FALSE
+199,"@user? On top of #playlists there is a big green button #Shuffle. That is the only choice. Most of the time I do not want to shuffle",other_feedback,FALSE
+212,"@user You can help me by giving me my box of KitKat's. 😆",other_feedback,FALSE
+82,"@user Thank you thank you thank you! For getting this fixed in the latest release. Not being able to share songs from Spotify was painful!",other_feedback,FALSE
+113,"@user -eg MJ, Queen, Rolling Stones, Beyoncé. I'm making a wedding playlist you see but usually listen to lesser known artists. No problem there -",catalog_availability,FALSE
+188,"@user OK. Thanks. If I wanted to import my existing iTunes to Spotify, how do I do it? Done in the past ages ago but want to copy latest. File- Import Playlists- iTunes does nothing",other_feedback,FALSE
+217,"@user Alright, thanks! I will subscribe to Spotify Premium today. ☺️",other_feedback,FALSE
+151,"@user It seems to be the same issue that iPhoneX users are seeing as well.",device_platform,FALSE
+44,"@user What an irony You reply with a voice message that doesn't play in my country 😂😂😂",other_feedback,FALSE
+144,"@user having issues trying to change my form of payment for premium, getting a 'csfr token invalid' message, apparently you have had this issue for some time, I've tried to clearing of cache and cookies, even tried a different browser, how do we fix this??",billing_subscription,FALSE
+193,"@user Thanks for the link but I don't think any of those situations apply to me.",other_feedback,FALSE
+40,"@user It's gone back to normal after about an hour of constantly freezing. If it freezes again, I'll try that. Thanks for your help 😊",playback_bug,FALSE
+19,"@user Hi, I already had a premiumstudentaccount but now I also joined the familypremium account, how can I cancel my premiumstudent?",billing_subscription,FALSE
+158,"@user @user Same issue. iOS. Logged out of app -- restarted device -- logged in -- same behavior, same issue",account_access,FALSE
+117,"@user The update resolved the issue by changing heart icon to plus icon thanks 😄",other_feedback,FALSE
+155,"@user I was surprised to see one of my fav Christmas tracks by @user wasn't on the ""Christmas in Canada"" 🇨🇦 playlist @user. I enjoy hearing it every year! [link]",catalog_availability,FALSE
+48,"@user can you please not charge me 10$ when I'm a struggling college student... yall are saying I'm not bc I'll send you 40k bill. Times are hard these days #refund",billing_subscription,FALSE
+35,"@user I have Spotify premium. I listen to Majid Jordan a lot but haven't received Super fan status. How can i get the presale code?",other_feedback,FALSE

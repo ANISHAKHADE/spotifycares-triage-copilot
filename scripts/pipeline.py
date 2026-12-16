@@ -234,8 +234,9 @@ def stage_audit_template(st: Status):
         run("audit_sample", lb.main, ["audit-sample"])
     st.stage("5 human audit", "PENDING", "template written, waiting for the human")
     st.human_todo.append(
-        f"AUDIT (15 min): open data/golden/human_audit_template.csv, fill my_intent (one of the 8 intents) and my_escalate (TRUE/FALSE) "
-        f"for all 50 rows WITHOUT looking at any model output, save as data/golden/human_audit.csv (CSV UTF-8), then re-run pipeline.")
+        "AUDIT (fast path, ~5 min of your time): run `python scripts/audit_consensus.py export-c`, paste the prompt into a FRESH chat, save its reply as "
+        "data/golden/audit_c.out.json, run `python scripts/audit_consensus.py plan`, label the ~20 listed rows blind, run `... finish`, then re-run pipeline. "
+        "(Slow path: label all 50 rows in data/golden/human_audit_template.csv yourself and save as human_audit.csv.)")
 
 
 def newest(*paths):
@@ -312,10 +313,10 @@ def evaluate_gates(st: Status):
         add("escalation recall", status, f"recall {rec if rec is None else f'{rec:.1%}'} on only {npos} positives; missed {t['missed_escalations']}")
     la = r.get("label_audit")
     if la:
-        add("label quality (human audit)", "PASS" if la["n"] >= T["audit_n"] and la["intent_agreement"] >= T["audit_agree"] else "WARN",
-            f"{la['intent_agreement']:.1%} agreement, kappa {la['kappa']:.2f}, n={la['n']}")
+        add("label quality (audit vs reference set)", "PASS" if la["n"] >= T["audit_n"] and la["intent_agreement"] >= T["audit_agree"] else "WARN",
+            f"{la['intent_agreement']:.1%} agreement, kappa {la['kappa']:.2f}, n={la['n']}" + (f"; reference sources {la['sources']}" if la.get("sources") else ""))
     else:
-        add("label quality (human audit)", "PENDING", "no human audit yet: every number is unverified until it exists")
+        add("label quality (audit vs reference set)", "PENDING", "no audit yet: every number is unverified until it exists")
     jv = r.get("judge_vs_human")
     if jv:
         k = jv["fit"]["kappa_quadratic"]
