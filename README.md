@@ -3,7 +3,7 @@
 A small retrieval-based triage system for one brand's social-support queue. For each incoming customer tweet it (1) classifies the intent, (2) retrieves how the brand resolved similar cases, (3) drafts a reply from that precedent, and (4) decides **auto-handle vs escalate to a human, with a stated reason**.
 
 **Live demo:** https://spotifycaress-triagee-ymfrehbsvdvkausu2cazxo.streamlit.app/ (free Streamlit Cloud tier: it sleeps when idle, the first load can take a minute)
-**2-minute demo video:** <VIDEO_URL>
+**2-minute demo video:** https://drive.google.com/file/d/1zmFACiBcNSj9JQ_P2tYlxxTFIRA2uiiH/view?usp=sharing
 **Repos:** this one (pipeline, evaluation, decision log) and https://github.com/ANISHAKHADE/spotifycaress-triagee (the small deploy bundle behind the live demo: app, classifier, 800-pair demo index).
 **Built for:** the ATRISI Amplify Builder Challenge. Solo project, built with AI coding assistants (see "How this was built").
 
@@ -89,6 +89,7 @@ streamlit run app.py
 ## Repo map
 
 `src/` core logic · `scripts/` pipeline, labelling batches, audit, deploy bundle, preflight · `eval/harness_v2.py` the evaluation (the old `eval/harness.py` and `baselines/` are legacy v1, kept only as the circular example) · `data/golden/` golden set v2, audit files (redacted tweets) · `DECISION_LOG.md` 22 decisions with reasons · `reports/` audit provenance and status.
+`docs/` runbook and the instruction files I gave the AI agents, kept for transparency.
 
 ## Data note
 
