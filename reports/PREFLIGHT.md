@@ -1,5 +1,5 @@
 # PREFLIGHT: READY_FOR_DEPLOYMENT
-_generated 2026-12-16 21:09:28 | 0 FAIL, 2 WARN, 23 PASS_
+_generated 2026-12-17 01:15:37 | 0 FAIL, 1 WARN, 24 PASS_
 
 | result | check | detail |
 |---|---|---|
@@ -20,7 +20,7 @@ _generated 2026-12-16 21:09:28 | 0 FAIL, 2 WARN, 23 PASS_
 | **PASS** | evidence: data/golden/golden_v2.csv | present |
 | **PASS** | evidence: data/golden/human_audit.csv | present |
 | **PASS** | evidence: reports/audit_provenance.md | present |
-| **WARN** | README quotes the current hybrid accuracy | looking for 73.7%: README is stale or not written yet |
+| **PASS** | README quotes the current hybrid accuracy | looking for 73.7% |
 | **WARN** | README links the live demo | add the Space URL |
 | **PASS** | bundle loads | agent + index loaded in 0.0s |
 | **PASS** | smoke 'my account got hacked and I cant l'… | escalate=True, intent=account_access, reason='policy flag: account_takeover' |
